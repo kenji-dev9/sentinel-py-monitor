@@ -1,13 +1,16 @@
-# 🛡️ SentinelPy: Asynchronous Security Event Monitor
+# 🛡️ SentinelPy: Async Cloud Security Monitor
 
-Advanced Python implementation for real-time cloud infrastructure monitoring. 
-This project demonstrates high-performance event processing using asynchronous programming.
+Este proyecto es un monitor de eventos de seguridad asíncrono desarrollado en **Python**, diseñado para simular la vigilancia de infraestructura en la nube (**AWS/Azure**).
 
-## 🛠️ Advanced Features Used
-* **AsyncIO Concurrency:** Non-blocking event loop for processing multiple log streams simultaneously.
-* **Custom Decorators:** Implementation of performance profiling and audit wrappers.
-* **Static Typing:** Fully type-hinted codebase for enterprise-grade reliability.
-* **OOP Architecture:** Scalable class-based design for industrial applications.
+## 🚀 Características Técnicas (Nivel Avanzado)
+* **Asincronía (Asyncio):** Procesamiento concurrente de múltiples flujos de datos sin bloqueo de I/O.
+* **Validación de Datos (Pydantic):** Uso de modelos estrictos para asegurar la integridad de los logs y prevenir inyecciones de datos maliciosos.
+* **Arquitectura Modular:** Separación de lógica de negocio y esquemas de datos para alta escalabilidad.
 
-## 🚦 How it works
-The monitor initializes multiple concurrent workers that simulate ingestion from AWS CloudWatch or Azure Monitor, applying security rules in real-time without I/O blocking.
+## 🛠️ Stack
+* Python 3.10+
+* Pydantic (Data Validation)
+* AsyncIO (Concurrency)
+
+---
+*Desarrollado por Matías Urrutia (@kenji-dev9)*
