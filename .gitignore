@@ -1,0 +1,13 @@
+# Ignorar carpetas de compilación de Python
+__pycache__/
+*.pyc
+
+# Ignorar bases de datos locales (como la de CloudGuard)
+*.db
+
+# Ignorar archivos de configuración sensible (Ciberseguridad)
+.env
+
+# Ignorar carpetas de entornos virtuales
+venv/
+env/
