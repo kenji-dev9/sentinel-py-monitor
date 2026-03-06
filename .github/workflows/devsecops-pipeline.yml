@@ -1,0 +1,41 @@
+name: "🛡️ DevSecOps Pipeline"
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  security_audit:
+    name: "Auditoría de Seguridad"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Código
+        uses: actions/checkout@v3
+
+      # Escaneo de vulnerabilidades en el código Python
+      - name: Bandit Security Scan
+        run: |
+          pip install bandit
+          bandit -r . -f txt > security_report.txt || true
+
+      # Escaneo de la imagen Docker en busca de exploits
+      - name: Docker Image Scan (Trivy)
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: 'sentinel-py:latest'
+          format: 'table'
+          exit-code: '0' # No detiene el build, solo informa
+          severity: 'CRITICAL,HIGH'
+
+  build:
+    name: "Construcción y Empaquetado"
+    needs: security_audit # Solo corre si la auditoría termina
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Código
+        uses: actions/checkout@v3
+
+      - name: Build Docker Image
+        run: docker build -t sentinel-py:latest .
